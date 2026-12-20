@@ -33,3 +33,16 @@ class Robot:
         self.theta += omega * dt
 
         return self.x, self.y, self.theta
+
+    def inverse_kinematics(self, v, omega):
+
+        # Calculate wheel linear velocities
+        v_left = v - (omega * self.L / 2)
+        v_right = v + (omega * self.L / 2)
+
+        # Convert m/s to RPM
+        left_rpm = (60 * v_left) / (2 * math.pi * self.r)
+
+        right_rpm = (60 * v_right) / (2 * math.pi * self.r)
+
+        return left_rpm, right_rpm
