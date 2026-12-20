@@ -10,3 +10,7 @@ __pycache__/
 
 # Editor settings
 .vscode/
+
+# Webots generated files
+*.wbproj
+webots/worlds/.*.jpg
