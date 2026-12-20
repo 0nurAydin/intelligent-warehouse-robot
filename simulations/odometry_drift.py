@@ -1,5 +1,5 @@
-from encoder import Encoder
-from odometry import Odometry
+from sensors.encoder import Encoder
+from localization.odometry import Odometry
 import matplotlib.pyplot as plt
 import math
 

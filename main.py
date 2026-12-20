@@ -1,6 +1,6 @@
-from controllers import PIDController
-from motor import Motor
-from robot import Robot
+from controllers.pid import PIDController
+from models.motor import Motor
+from models.robot import Robot
 import matplotlib.pyplot as plt
 
 # Create controllers

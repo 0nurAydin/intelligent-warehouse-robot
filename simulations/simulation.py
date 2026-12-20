@@ -1,4 +1,4 @@
-from robot import Robot
+from models.robot import Robot
 import matplotlib.pyplot as plt
 
 robot = Robot(0.05, 0.30)

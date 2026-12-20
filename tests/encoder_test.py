@@ -1,4 +1,4 @@
-from encoder import Encoder
+from sensors.encoder import Encoder
 
 encoder = Encoder(1000)
 

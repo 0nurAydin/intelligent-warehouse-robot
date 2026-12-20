@@ -1,8 +1,8 @@
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
-from robot import Robot
-from motor import Motor
-from controllers import PIDController
+from models.robot import Robot
+from models.motor import Motor
+from controllers.pid import PIDController
 import math
 
 # Create robot
