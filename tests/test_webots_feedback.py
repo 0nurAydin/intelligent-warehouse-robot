@@ -1,7 +1,7 @@
 """Webots gerektirmeyen kinematik regresyon testi. Kayma tek katsayıyla temsil edilir."""
 import math
 import unittest
-from webots.controllers.amr_feedback.amr_feedback import Feedback, R, TRACK, wrap, TOL
+from webots.controllers.amr_feedback.amr_feedback import ROUTE, Feedback, R, TRACK, wrap, TOL
 
 
 def run_case(mode, gain):
@@ -36,7 +36,12 @@ class TestFeedback(unittest.TestCase):
         for gain in [1, 81.9/90]:
             x,y,yaw,t = run_case('route', gain)
             print(gain, x,y,math.degrees(yaw),t)
-            self.assertLess(math.hypot(x-4,y-2),.051)
+            goal_x, goal_y = ROUTE[-1]
+
+            self.assertLess(
+                math.hypot(x - goal_x, y - goal_y),
+                0.051
+            )
 
     def test_overshoot_and_wrap(self):
         c = Feedback('turn', .008, (0,0,0))

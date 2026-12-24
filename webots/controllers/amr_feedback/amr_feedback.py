@@ -12,7 +12,7 @@ from localization.sensor_fusion import SensorFusion
 from models.robot import Robot as Kinematics
 
 R, TRACK, CPR = 0.0625, 0.380, 1000
-ROUTE = [(2, 0), (2, 2), (4, 2)]
+ROUTE = [(2, 0), (2, -2), (0, -2), (0, 0)]
 TOL = math.radians(0.5)
 
 
@@ -123,6 +123,14 @@ def main():
             ctrl = Feedback(mode, ms/1000, reading)
             t0 = now
         speeds = ctrl.step(now-t0, reading)
+        if int(round((now - t0) / 0.008)) % 125 == 0:
+            print(
+                f"X: {ctrl.fusion.x:.2f} m | "
+                f"Y: {ctrl.fusion.y:.2f} m | "
+                f"Angle: {math.degrees(ctrl.fusion.theta):.1f} deg | "
+                f"Left: {speeds[0]:.2f} rad/s | "
+                f"Right: {speeds[1]:.2f} rad/s"
+             )
         for motor, speed in zip(motors, speeds):
             motor.setVelocity(speed)
         # GPS yalnızca doğrulama için. Kontrolcüye GPS verisi gitmez.
